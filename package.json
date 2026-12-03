@@ -60,18 +60,23 @@
   },
   "devDependencies": {
     "@microsoft/api-extractor": "^7.59.0",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.4.1",
-    "@vitejs/plugin-vue": "^6.0.8",
-    "@vitest/coverage-v8": "^5.0.4",
-    "jsdom": "^30.0.1",
-    "oxlint": "^1.88.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.96.0",
     "typescript": "^6.0.3",
-    "vite": "^8.2.2",
+    "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.0",
     "vite-plugin-vue-inspector": "^7.0.0",
-    "vitest": "^5.0.4",
-    "vue": "^3.5.44",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
     "vue-tsc": "^3.3.13"
+  },
+  "overrides": {
+    "@microsoft/api-extractor": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
