@@ -13,6 +13,7 @@ All notable changes to this project are documented here. Conventional Commits; a
 - **Breaking:** `engines.node` is now `>=22.12.0` (was `>=20`, end of life since April 2026, and below Vite 8's own floor), and the server build targets Node 22.12. CI runs the server-side unit and integration suite on Node 22.12 with Vite 7 as well as on Node 24 with Vite 8.
 - Attachments and screenshots are written to `os.tmpdir()/vite-plugin-herdr-<uid>/` instead of `os.tmpdir()/vite-plugin-herdr/`. Files left in the old directory are no longer cleaned up by the plugin.
 - Unit coverage no longer counts `src/client/index.ts`, which the Playwright suites cover.
+- Tooling: the library is now type-checked with TypeScript 7 (`vite-plugin-dts` and `@microsoft/api-extractor` are gone). Declarations are emitted by `tsc` as one file per module (`dist/index.d.ts` re-exports from `dist/types.d.ts`, ...) instead of a single bundled file, with the `.ts` import specifiers rewritten to `.js` by `scripts/rewrite-dts-extensions.mjs`. The demo type-check still runs vue-tsc on TypeScript 6. The published declarations declare the same API.
 
 ### Security
 

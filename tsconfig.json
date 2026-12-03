@@ -18,11 +18,9 @@
     "noUnusedParameters": true,
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
+    "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "outDir": "dist",
     "allowImportingTsExtensions": true
   },
   "include": [

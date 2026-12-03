@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-03
+
+Tooling: the library is type-checked with TypeScript 7 (`tsc --noEmit`), the demo with vue-tsc on TypeScript 6 through `scripts/vue-tsc6.mjs` (vue-tsc does not support TypeScript 7 yet). `vite-plugin-dts` and `@microsoft/api-extractor` are gone: declarations are emitted per module by `tsc -p tsconfig.build.json` and the `.ts` specifiers they keep are rewritten to `.js` by `scripts/rewrite-dts-extensions.mjs`, so the published `dist/` now holds `index.d.ts` plus `compose.d.ts`, `herdr.d.ts`, `http.d.ts`, `server.d.ts` and `types.d.ts` instead of one bundled file. The declared public API is unchanged. Updated [architecture.md](architecture.md).
+
 ## 2026-10-13
 
 Hardening: the bridge routes now require a loopback TCP peer (`isLoopbackAddress` in `src/http.ts`, checked first in `mountRoutes`), and treat a loopback request carrying reverse proxy or tunnel headers as remote (`isLocalRequest`, since HTTP tunnels connect from loopback, a plain TCP forwarder stays a documented gap), with a new `allowRemote` plugin option (default `false`) to lift it; the same-origin check is documented as the browser (CSRF) guard it is. Attachments and screenshots moved to a per-user `os.tmpdir()/vite-plugin-herdr-<uid>/` created through `ensurePrivateDir` (0700, refuses symlinks and other owners), files written 0600. `engines.node` is `>=22.12.0` and the Node build targets `node22.12`; CI also runs the unit suite on Node 22.12 with Vite 7. The release workflow is tag-only, runs in the `npm` environment, checks the tag against `package.json`, runs lint, typecheck, tests and build, and pins Node 24.21.0 instead of installing `npm@latest`. Updated [security.md](security.md), [herdr-protocol.md](herdr-protocol.md), [architecture.md](architecture.md), [payload.md](payload.md), [release.md](release.md).

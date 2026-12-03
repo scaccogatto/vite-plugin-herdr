@@ -5,7 +5,7 @@ description: Eight source modules split between server and client, sharing pure 
 tags: [plugin, vite, client-server, modules]
 generated:
   by: claude/fable-5
-  at: 2026-09-07
+  at: 2026-12-03
 status: stable
 sources:
   - resource: ../docs/stack.md
@@ -32,7 +32,7 @@ Eight modules organize the plugin: four on Node (server), three on DOM (client),
 
 One `vite.config.ts` with two modes:
 
-- **Node build** (`mode` unset): Entry `src/index.ts`, external `/^node:/` and `vite`, `vite-plugin-dts` with `bundleTypes: true` and `processor: 'ts'` for single `dist/index.d.ts` via api-extractor, target `node22.12`.
+- **Node build** (`mode` unset): Entry `src/index.ts`, external `/^node:/` and `vite`, target `node22.12`. Declarations are not part of the vite build: `tsc -p tsconfig.build.json` (TypeScript 7) then `scripts/rewrite-dts-extensions.mjs` emit one `.d.ts` per module into `dist/` (`index.d.ts` re-exports `types.d.ts`), rewriting the `.ts` import specifiers to `.js`.
 - **Client build** (`mode === 'client'`): Entry `src/client/index.ts`, `fileName: 'client.js'`, `emptyOutDir: false`, target `es2022`, no minify.
 
 Run both: `vite build && vite build --mode client`.

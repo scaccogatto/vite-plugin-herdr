@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitest/config'
-import dts from 'vite-plugin-dts'
 
 export default defineConfig(({ mode }) => {
   if (mode === 'client') {
@@ -22,15 +21,6 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [
-      dts({
-        include: ['src'],
-        exclude: ['src/client/**', 'src/__tests__/**'],
-        bundleTypes: true,
-        tsconfigPath: './tsconfig.json',
-        processor: 'ts',
-      }),
-    ],
     build: {
       lib: {
         entry: 'src/index.ts',
